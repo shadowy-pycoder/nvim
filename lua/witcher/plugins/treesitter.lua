@@ -2,6 +2,7 @@ return {
   'nvim-treesitter/nvim-treesitter',
   -- commit = '90cd658',
   main = 'nvim-treesitter',
+  branch = 'feat/0.13',
   event = { 'BufReadPost', 'BufNewFile' },
   init = function()
     local highlight = function(bufnr, lang)
@@ -84,6 +85,9 @@ return {
       'asm',
       'cmake',
       'printf',
+      'c',
+      'lua',
+      'query',
     },
   },
   config = function(_, opts)

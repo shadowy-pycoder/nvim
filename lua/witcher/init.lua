@@ -5,6 +5,7 @@ local yank_group = augroup('HighlightYank', {})
 -- Prevent LSP from overwriting treesitter color settings
 -- https://github.com/NvChad/NvChad/issues/1907
 -- vim.hl.priorities.semantic_tokens = 0 -- Or any number lower than 100, treesitter's priority level
+vim.lsp.semantic_tokens.enable(false)
 
 vim.filetype.add({
   pattern = {
@@ -18,10 +19,9 @@ vim.filetype.add({
 
 autocmd('TextYankPost', {
   group = yank_group,
-  pattern = '*',
-  desc = 'Hightlight selection on yank',
+  desc = 'Highlight selection on yank',
   callback = function()
-    vim.hl.on_yank({
+    vim.hl.hl_op({
       higroup = 'IncSearch',
       timeout = 50,
     })
@@ -34,7 +34,7 @@ autocmd('TermOpen', {
 })
 
 autocmd('TermOpen', {
-  pattern = '',
+  pattern = 'term://*',
   command = 'startinsert',
 })
 
@@ -165,6 +165,7 @@ autocmd({ 'BufEnter', 'BufWinEnter' }, {
   end,
 })
 
+vim.opt.messagesopt:append({ 'timeout:4000', 'maxheight:50' })
 require('vim._core.ui2').enable({
   enable = true, -- Whether to enable or disable the UI.
   msg = { -- Options related to the message module.
@@ -173,15 +174,8 @@ require('vim._core.ui2').enable({
     ---@type string|table<string, 'cmd'|'msg'|'pager'> Default message target
     ---or table mapping |ui-messages| kinds and triggers to a target.
     targets = 'cmd',
-    cmd = { -- Options related to messages in the cmdline window.
-      height = 0.5, -- Maximum height while expanded for messages beyond 'cmdheight'.
-    },
     dialog = { -- Options related to dialog window.
       height = 0.5, -- Maximum height.
-    },
-    msg = { -- Options related to msg window.
-      height = 0.5, -- Maximum height.
-      timeout = 4000, -- Time a message is visible in the message window.
     },
     pager = { -- Options related to message window.
       height = 1, -- Maximum height.

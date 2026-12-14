@@ -44,8 +44,8 @@ vim.keymap.set('n', 'Z', '<Nop>', opts)
 vim.keymap.set('n', 'ZZ', '<Nop>', opts)
 vim.keymap.set('n', 'ZQ', '<Nop>', opts)
 vim.keymap.set('n', 'q', '<Nop>', opts)
-vim.keymap.set('n', 'J', 'mzJ`z', opts)
 vim.keymap.set('n', 'n', 'nzzzv', opts)
+vim.keymap.set('n', 'J', 'mzJ`z', opts)
 vim.keymap.set('n', 'N', 'Nzzzv', opts)
 
 --macro
@@ -133,8 +133,13 @@ vim.keymap.set('n', '<leader>wc', '<cmd>q<CR>', opts)
 -- delete single character without copying into register
 vim.keymap.set('n', 'x', '"_x', opts)
 
--- clear highlighting
-vim.keymap.set('n', '<A-m>', '<cmd>noh<CR>', opts)
+-- clear highlighting and cursors
+local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+
+vim.keymap.set('n', '<A-m>', function()
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+  vim.cmd.nohlsearch()
+end, opts)
 
 -- nvim tree toggle
 vim.keymap.set('n', '<leader>E', '<cmd>NvimTreeToggle<CR>', opts)
@@ -162,8 +167,9 @@ vim.keymap.set('i', '<C-l>', '<Nop>', opts)
 
 --Visual mode
 --Move selected lines
-vim.keymap.set('v', 'J', ":m '>+1<CR>gv=gv", opts)
-vim.keymap.set('v', 'K', ":m '<-2<CR>gv=gv", opts)
+-- vim.keymap.set('v', 'J', ":m '>+1<CR>gv=gv", opts)
+-- vim.keymap.set('v', 'K', ":m '<-2<CR>gv=gv", opts)
+vim.keymap.set('v', 'J', '<Nop>', opts)
 
 -- Stay in indent mode
 vim.keymap.set('v', '<', '<gv', opts)
