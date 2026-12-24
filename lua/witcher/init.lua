@@ -257,3 +257,28 @@ vim.api.nvim_create_user_command('W', 'write<bang> <args>', { bang = true, nargs
 --     vim.lsp.document_color.enable(false, { bufnr = ev.buf })
 --   end,
 -- })
+vim.api.nvim_create_user_command('Asciify', function(o)
+  local subs = {
+    { '[‐‑‒–—―−•·]', '-' },
+    { '→', '->' },
+    { '←', '<-' },
+    { '↔', '<->' },
+    { '⇒', '=>' },
+    { '[“”«»„″]', '"' },
+    { '[‘’′]', "'" },
+    { '…', '...' },
+    { '×', 'x' },
+    { '÷', '/' },
+    { '≤', '<=' },
+    { '≥', '>=' },
+    { '≠', '!=' },
+    { '≈', '\\~=' },
+    { '[\\u00a0\\u202f]', ' ' },
+    { '[\\u200b-\\u200d\\ufeff]', '' },
+  }
+  local view = vim.fn.winsaveview()
+  for _, s in ipairs(subs) do
+    vim.cmd(('keeppatterns %d,%ds#%s#%s#ge'):format(o.line1, o.line2, s[1], s[2]))
+  end
+  vim.fn.winrestview(view)
+end, { range = '%' })
