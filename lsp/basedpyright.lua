@@ -65,6 +65,9 @@ return {
           reportOptionalMemberAccess = 'none',
           reportImportCycles = 'none',
           reportImplicitStringConcatenation = 'none',
+          reportMissingTypeArgument = 'none',
+          reportUnknownParameterType = 'none',
+          reportMissingParameterType = 'none',
         },
       },
       exclude = {
